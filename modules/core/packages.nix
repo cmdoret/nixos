@@ -45,7 +45,6 @@
     jq # json manipulation tool
     just # command runner
     killall # For Killing All Instances Of Programs
-    lazygit # Terminal Based Git GUI
     libnotify # For Notifications
     libreoffice # office suite
     lm_sensors # Used For Getting Hardware Temps

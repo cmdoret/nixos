@@ -16,6 +16,7 @@ _: {
     ./hyprland
     ./kitty.nix
     ./k9s.nix
+    ./lazygit.nix
     ./noctalia
     ./nushell.nix
     ./nvf.nix
