@@ -91,6 +91,7 @@ in
     };
     tray = {
       drawer = true;
+      colorize_icons = false;
       pinned = [ "Slack" "Vesktop" "Steam" ];
     };
   };
