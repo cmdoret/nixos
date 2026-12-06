@@ -4,6 +4,8 @@
     environment.systemPackages = with pkgs; [
       azure-cli
       unstable.docker-sbx
+      gh
+      glab
       kubectl
       kubelogin
       kubelogin-oidc

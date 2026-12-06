@@ -8,7 +8,6 @@ _: {
     ./firefox.nix
     ./fish.nix
     ./fzf.nix
-    ./gh.nix
     ./ghostty
     ./git.nix
     ./gtk.nix
