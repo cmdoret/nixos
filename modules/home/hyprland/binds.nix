@@ -8,103 +8,78 @@
         ghostty = "${terminal} +new-window";
     }.${terminal} or terminal;
 in {
-  wayland.windowManager.hyprland.settings = {
-    bind = [
-      "$modifier,Return,exec,${terminalCmd}"
-      "$modifier SHIFT,B,exec,web-search"
-      "$modifier,B,exec,${browser}"
-      "$modifier,Y,exec,${terminalCmd} -e yazi"
-      "$modifier,S,exec,screenshootin"
-      "$modifier,C,exec,hyprpicker -a"
-      "$modifier,T,exec,pypr toggle term"
-      "$modifier,M,exec,pavucontrol"
-      "$modifier,Q,killactive,"
-      "$modifier,P,pseudo,"
-      "$modifier SHIFT,I,layoutmsg,togglesplit,"
-      "$modifier,F,exec,thunar"
-      "$modifier SHIFT,F,fullscreen,"
-      "$modifier SHIFT,SPACE,togglefloating"
-      "$modifier ALT,F,workspaceopt, allfloat"
-      "$modifier SHIFT,R,exec,hypr-reload"
-      "$modifier SHIFT,left,movewindow,l"
-      "$modifier SHIFT,right,movewindow,r"
-      "$modifier SHIFT,up,movewindow,u"
-      "$modifier SHIFT,down,movewindow,d"
-      "$modifier SHIFT,h,movewindow,l"
-      "$modifier SHIFT,l,movewindow,r"
-      "$modifier SHIFT,k,movewindow,u"
-      "$modifier SHIFT,j,movewindow,d"
-      "$modifier ALT, left, swapwindow,l"
-      "$modifier ALT, right, swapwindow,r"
-      "$modifier ALT, up, swapwindow,u"
-      "$modifier ALT, down, swapwindow,d"
-      "$modifier ALT, 43, swapwindow,l"
-      "$modifier ALT, 46, swapwindow,r"
-      "$modifier ALT, 45, swapwindow,u"
-      "$modifier ALT, 44, swapwindow,d"
-      "$modifier,left,movefocus,l"
-      "$modifier,right,movefocus,r"
-      "$modifier,up,movefocus,u"
-      "$modifier,down,movefocus,d"
-      "$modifier,h,movefocus,l"
-      "$modifier,l,movefocus,r"
-      "$modifier,k,movefocus,u"
-      "$modifier,j,movefocus,d"
-      "$modifier,1,workspace,1"
-      "$modifier,2,workspace,2"
-      "$modifier,3,workspace,3"
-      "$modifier,4,workspace,4"
-      "$modifier,5,workspace,5"
-      "$modifier,6,workspace,6"
-      "$modifier,7,workspace,7"
-      "$modifier,8,workspace,8"
-      "$modifier,9,workspace,9"
-      "$modifier,0,workspace,10"
-      "$modifier SHIFT,minus,movetoworkspace,special"
-      "$modifier,minus,togglespecialworkspace"
-      "$modifier SHIFT,1,movetoworkspace,1"
-      "$modifier SHIFT,2,movetoworkspace,2"
-      "$modifier SHIFT,3,movetoworkspace,3"
-      "$modifier SHIFT,4,movetoworkspace,4"
-      "$modifier SHIFT,5,movetoworkspace,5"
-      "$modifier SHIFT,6,movetoworkspace,6"
-      "$modifier SHIFT,7,movetoworkspace,7"
-      "$modifier SHIFT,8,movetoworkspace,8"
-      "$modifier SHIFT,9,movetoworkspace,9"
-      "$modifier SHIFT,0,movetoworkspace,10"
-      "$modifier CONTROL,right,workspace,e+1"
-      "$modifier CONTROL,left,workspace,e-1"
-      "$modifier,mouse_down,workspace, e+1"
-      "$modifier,mouse_up,workspace, e-1"
-      "$modifier CONTROL, mouse_down, exec, hyprctl keyword cursor:zoom_factor $(hyprctl getoption cursor:zoom_factor | awk '/^float.*/ {print $2 + 0.5}')"
-      "$modifier CONTROL, mouse_up, exec, hyprctl keyword cursor:zoom_factor $(hyprctl getoption cursor:zoom_factor | awk '/^float.*/ {print $2 - 0.5}')" 
-      "$modifier SHIFT, mouse_up, exec, hyprctl keyword cursor:zoom_factor 1"
-      "ALT,Tab,cyclenext"
-      "ALT,Tab,bringactivetotop"
-      ",XF86AudioRaiseVolume,exec,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-      ",XF86AudioLowerVolume,exec,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-      " ,XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-      ",XF86AudioPlay, exec, playerctl play-pause"
-      ",XF86AudioPause, exec, playerctl play-pause"
-      ",XF86AudioNext, exec, playerctl next"
-      ",XF86AudioPrev, exec, playerctl previous"
-      ",XF86MonBrightnessDown,exec,brightnessctl set 5%-"
-      ",XF86MonBrightnessUp,exec,brightnessctl set +5%"
-      # noctalia
-      "$modifier,escape,exec,noctalia msg session lock"
-      "$modifier,D,exec,noctalia msg panel-toggle launcher"
-      "$modifier SHIFT,S,exec,noctalia msg panel-toggle session"
-      "$modifier,E,exec,noctalia msg panel-toggle launcher /emo"
-    ];
-    bindl = [
-      ",switch:on:Lid Switch, exec, hypr-lid-close"
-      # reload re-applies the host's eDP-1 rule (resolution, position, scale)
-      ",switch:off:Lid Switch, exec, hyprctl reload"
-    ];
+  wayland.windowManager.hyprland.extraConfig = ''
+    local mod = "SUPER"
+    local function exec(keys, cmd, opts) hl.bind(keys, hl.dsp.exec_cmd(cmd), opts) end
+    local function zoom(f)
+      return function()
+        hl.config({ cursor = { zoom_factor = math.max(1, f(hl.get_config("cursor:zoom_factor"))) } })
+      end
+    end
 
-    bindm = [
-      "$modifier, mouse:272, movewindow"
-      "$modifier, mouse:273, resizewindow"
-    ];
-  };
+    exec(mod .. " + Return", "${terminalCmd}")
+    exec(mod .. " + SHIFT + B", "web-search")
+    exec(mod .. " + B", "${browser}")
+    exec(mod .. " + S", "screenshootin")
+    exec(mod .. " + C", "hyprpicker -a")
+    exec(mod .. " + T", "pypr toggle term")
+    exec(mod .. " + M", "pavucontrol")
+    exec(mod .. " + F", "thunar")
+    exec(mod .. " + SHIFT + R", "hypr-reload")
+    hl.bind(mod .. " + Q", hl.dsp.window.close())
+    hl.bind(mod .. " + P", hl.dsp.window.pseudo())
+    hl.bind(mod .. " + I", hl.dsp.layout("togglesplit"))
+    hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen())
+    hl.bind(mod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
+
+    for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right", k = "up", j = "down" }) do
+      hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = dir }))
+      hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ direction = dir }))
+      hl.bind(mod .. " + ALT + " .. key, hl.dsp.window.swap({ direction = dir }))
+    end
+
+    for i = 1, 10 do
+      local key = i % 10
+      hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+      hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    end
+    hl.bind(mod .. " + minus", hl.dsp.workspace.toggle_special("special"))
+    hl.bind(mod .. " + SHIFT + minus", hl.dsp.window.move({ workspace = "special:special" }))
+    hl.bind(mod .. " + CONTROL + right", hl.dsp.focus({ workspace = "e+1" }))
+    hl.bind(mod .. " + CONTROL + left", hl.dsp.focus({ workspace = "e-1" }))
+    hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+    hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+
+    hl.bind(mod .. " + CONTROL + mouse_down", zoom(function(z) return z + 0.5 end))
+    hl.bind(mod .. " + CONTROL + mouse_up", zoom(function(z) return z - 0.5 end))
+    hl.bind(mod .. " + SHIFT + mouse_up", zoom(function() return 1 end))
+
+    hl.bind("ALT + Tab", function()
+      hl.dispatch(hl.dsp.window.cycle_next())
+      hl.dispatch(hl.dsp.window.bring_to_top())
+    end)
+
+    exec("XF86AudioRaiseVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
+    exec("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
+    exec("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+    exec("XF86AudioPlay", "playerctl play-pause")
+    exec("XF86AudioPause", "playerctl play-pause")
+    exec("XF86AudioNext", "playerctl next")
+    exec("XF86AudioPrev", "playerctl previous")
+    exec("XF86MonBrightnessDown", "brightnessctl set 5%-")
+    exec("XF86MonBrightnessUp", "brightnessctl set +5%")
+
+    -- noctalia
+    exec(mod .. " + escape", "noctalia msg session lock")
+    exec(mod .. " + D", "noctalia msg panel-toggle launcher")
+    exec(mod .. " + SHIFT + S", "noctalia msg panel-toggle session")
+    exec(mod .. " + E", "noctalia msg panel-toggle launcher /emo")
+
+    exec("switch:on:Lid Switch", "hypr-lid-close", { locked = true })
+    -- reload re-applies the host's eDP-1 rule (resolution, position, scale)
+    exec("switch:off:Lid Switch", "hyprctl reload", { locked = true })
+
+    hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+    hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+  '';
 }

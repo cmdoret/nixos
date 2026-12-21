@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   programs = {
+    direnv.enable = true; # provides shell hooks
     seahorse.enable = true;
     hyprland.enable = true; #create desktop file and depedencies if you switch to GUI login MGR
     fuse.userAllowOther = true;
@@ -21,7 +22,6 @@
     comma # Find + run nix package based on command (using nix-index)
     cowsay # Great Fun Terminal Program
     cryptomator # Encryption for cloud files
-    direnv # Automatically enter dev environments on cd
     docker-compose # Allows Controlling Docker From A Single File
     duf # Utility For Viewing Disk Usage In Terminal
     dust # faster better du

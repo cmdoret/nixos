@@ -43,7 +43,7 @@ in
     inherit wallpaper;
   };
 
-  wallpaper.default.path = wallpaper;
+  wallpaper.default.path = pkgs.lib.mkForce wallpaper;
 
   battery.warning_threshold = 30;
 

@@ -1,37 +1,34 @@
 {...}: {
-  wayland.windowManager.hyprland.settings = {
-    # Name: END-4
-    # Credit: END-4 project https://github.com/end-4/dots-hyprland
-    animations = {
-      enabled = true;
-      bezier = [
-        "linear, 0, 0, 1, 1"
-        "md3_standard, 0.2, 0, 0, 1"
-        "md3_decel, 0.05, 0.7, 0.1, 1"
-        "md3_accel, 0.3, 0, 0.8, 0.15"
-        "overshot, 0.05, 0.9, 0.1, 1.1"
-        "crazyshot, 0.1, 1.5, 0.76, 0.92 "
-        "hyprnostretch, 0.05, 0.9, 0.1, 1.0"
-        "menu_decel, 0.1, 1, 0, 1"
-        "menu_accel, 0.38, 0.04, 1, 0.07"
-        "easeInOutCirc, 0.85, 0, 0.15, 1"
-        "easeOutCirc, 0, 0.55, 0.45, 1"
-        "easeOutExpo, 0.16, 1, 0.3, 1"
-        "softAcDecel, 0.26, 0.26, 0.15, 1"
-        "md2, 0.4, 0, 0.2, 1 # use with .2s duration"
-      ];
-      animation = [
-        "windows, 1, 3, md3_decel, popin 60%"
-        "windowsIn, 1, 3, md3_decel, popin 60%"
-        "windowsOut, 1, 3, md3_accel, popin 60%"
-        "border, 1, 10, default"
-        "fade, 1, 3, md3_decel"
-        "layersIn, 1, 3, menu_decel, slide"
-        "layersOut, 1, 1.6, menu_accel"
-        "fadeLayersIn, 1, 2, menu_decel"
-        "fadeLayersOut, 1, 1.5, menu_accel"
-        "workspaces, 1, 7, menu_decel, slide"
-      ];
-    };
-  };
+  # Name: END-4
+  # Credit: END-4 project https://github.com/end-4/dots-hyprland
+  wayland.windowManager.hyprland.extraConfig = ''
+    hl.config({ animations = { enabled = true } })
+
+    local function bezier(name, x1, y1, x2, y2) hl.curve(name, { type = "bezier", points = { { x1, y1 }, { x2, y2 } } }) end
+    bezier("linear", 0, 0, 1, 1)
+    bezier("md3_standard", 0.2, 0, 0, 1)
+    bezier("md3_decel", 0.05, 0.7, 0.1, 1)
+    bezier("md3_accel", 0.3, 0, 0.8, 0.15)
+    bezier("overshot", 0.05, 0.9, 0.1, 1.1)
+    bezier("crazyshot", 0.1, 1.5, 0.76, 0.92)
+    bezier("hyprnostretch", 0.05, 0.9, 0.1, 1.0)
+    bezier("menu_decel", 0.1, 1, 0, 1)
+    bezier("menu_accel", 0.38, 0.04, 1, 0.07)
+    bezier("easeInOutCirc", 0.85, 0, 0.15, 1)
+    bezier("easeOutCirc", 0, 0.55, 0.45, 1)
+    bezier("easeOutExpo", 0.16, 1, 0.3, 1)
+    bezier("softAcDecel", 0.26, 0.26, 0.15, 1)
+    bezier("md2", 0.4, 0, 0.2, 1) -- use with .2s duration
+
+    hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "md3_decel", style = "popin 60%" })
+    hl.animation({ leaf = "windowsIn", enabled = true, speed = 3, bezier = "md3_decel", style = "popin 60%" })
+    hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "md3_accel", style = "popin 60%" })
+    hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
+    hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "md3_decel" })
+    hl.animation({ leaf = "layersIn", enabled = true, speed = 3, bezier = "menu_decel", style = "slide" })
+    hl.animation({ leaf = "layersOut", enabled = true, speed = 1.6, bezier = "menu_accel" })
+    hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 2, bezier = "menu_decel" })
+    hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.5, bezier = "menu_accel" })
+    hl.animation({ leaf = "workspaces", enabled = true, speed = 7, bezier = "menu_decel", style = "slide" })
+  '';
 }

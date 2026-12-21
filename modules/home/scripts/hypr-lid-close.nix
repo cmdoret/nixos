@@ -6,6 +6,6 @@ pkgs.writeShellScriptBin "hypr-lid-close" ''
   EXTERNAL=$(hyprctl monitors -j | jq -r '.[] | select(.name != "eDP-1")')
 
   if [[ -n "$EXTERNAL" ]]; then
-    hyprctl keyword monitor "eDP-1, disable"
+    hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
   fi
 ''

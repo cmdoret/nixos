@@ -18,7 +18,7 @@ let
     hash = "sha256-rnR+d7eFHAPRVOnpVFIpdWjtNfLjIq1f4uy7prLBHzo=";
   };
 
-  appimageContents = pkgs.appimageTools.extractType2 {
+  appimageContents = pkgs.appimageTools.extract {
     inherit pname version;
     src = linuxSrc;
   };
@@ -61,4 +61,4 @@ let
   };
 
 in
-if pkgs.stdenv.isDarwin then darwinPkg else linuxPkg
+if pkgs.stdenv.hostPlatform.isDarwin then darwinPkg else linuxPkg

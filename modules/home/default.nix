@@ -27,9 +27,7 @@ _: {
     ./starship.nix
     ./stylix
     ./swappy.nix
-    ./wezterm.nix
     ./xdg.nix
-    ./yazi
     ./zathura.nix
     ./zoxide.nix
     ./zsh

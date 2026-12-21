@@ -11,7 +11,6 @@ in {
 
   # This assumes Home Manager is used as a NixOS module.
   home-manager.users.${username} = {
-    config,
     pkgs,
     lib,
     ...
@@ -24,10 +23,8 @@ in {
       ];
 
       text = ''
-        hyprctl --batch \
-          "keyword monitor ${output},transform,0 ; \
-           keyword input:touchdevice:transform 0 ; \
-           keyword input:tablet:transform 0"
+        hyprctl eval 'hl.monitor({ output = "${output}", transform = 0 })
+          hl.config({ input = { touchdevice = { transform = 0 }, tablet = { transform = 0 } } })'
       '';
     };
 
@@ -67,11 +64,7 @@ in {
       '';
     };
 
-    # HM 26.05 can generate either Lua or legacy hyprlang depending
-    # on home.stateVersion, so support both.
-    switchBinds =
-      if config.wayland.windowManager.hyprland.configType == "lua"
-      then ''
+    switchBinds = ''
         hl.bind(
             "switch:on:Intel HID switches",
             hl.dsp.exec_cmd("${tabletMode}/bin/tablet-mode on"),
@@ -83,10 +76,6 @@ in {
             hl.dsp.exec_cmd("${tabletMode}/bin/tablet-mode off"),
             { locked = true }
         )
-      ''
-      else ''
-        bindl = , switch:on:Intel HID switches, exec, ${tabletMode}/bin/tablet-mode on
-        bindl = , switch:off:Intel HID switches, exec, ${tabletMode}/bin/tablet-mode off
       '';
   in {
     # Handy for manually testing `tablet-mode on/off`.

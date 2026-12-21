@@ -8,7 +8,7 @@
 }: let
   inherit (import ../../hosts/${host}/variables.nix) vimLineTheme;
 in {
-  imports = [inputs.nvf.homeManagerModules.default];
+  imports = [inputs.nvf.homeModules.default];
 
   programs.nvf = {
     enable = true;
@@ -45,13 +45,8 @@ in {
         };
       };
 
-      assistant = {
-        copilot = {
-          enable = false;
-          cmp.enable = false;
-        };
-        codecompanion-nvim.enable = true;
-      };
+      assistant.codecompanion-nvim.enable = true;
+
       maps = {
         normal = {
           "<C-n>" = {
@@ -266,19 +261,19 @@ in {
         {
           key = "<leader>dj";
           mode = ["n"];
-          action = "<cmd>Lspsaga diagnostic_jump_next<CR>";
+          action = "<cmd>lua vim.diagnostic.jump({count=1, float=true})<CR>";
           desc = "Go to next diagnostic";
         }
         {
           key = "<leader>dk";
           mode = ["n"];
-          action = "<cmd>Lspsaga diagnostic_jump_prev<CR>";
+          action = "<cmd>lua vim.diagnostic.jump({count=-1, float=true})<CR>";
           desc = "Go to previous diagnostic";
         }
         {
           key = "<leader>dl";
           mode = ["n"];
-          action = "<cmd>Lspsaga show_line_diagnostics<CR>";
+          action = "<cmd>lua vim.diagnostic.open_float()<CR>";
           desc = "Show diagnostic details";
         }
         {
@@ -324,18 +319,11 @@ in {
       spellcheck = {
         enable = true;
         languages = ["en"];
-        programmingWordlist.enable = false;
       };
 
       lsp = {
-        formatOnSave = false;
-        lspkind.enable = false;
-        lightbulb.enable = false;
-        lspsaga.enable = false;
         trouble.enable = true;
         lspSignature.enable = true;
-        otter-nvim.enable = false;
-        nvim-docs-view.enable = false;
       };
 
       languages = {
@@ -343,27 +331,16 @@ in {
         enableTreesitter = true;
         enableExtraDiagnostics = true;
         clang.enable = true;
-        css = {
-          enable = false;
-          format.type = ["prettier"];
-        };
-        go = {
-          enable = true;
-          lsp.enable = true;
-        };
+        go.enable = true;
         html.enable = true;
         lua.enable = true;
         markdown.enable = true;
         nix.enable = true;
         nu.enable = true;
         python.enable = true;
-        rust = {
-          enable = true;
-        };
+        rust.enable = true;
         typescript = {
           enable = true;
-          lsp.enable = true;
-          format.type = ["prettier"];
           extensions.ts-error-translator.enable = true;
         };
         typst.enable = true;
@@ -381,7 +358,7 @@ in {
 
       statusline.lualine = {
         enable = true;
-        theme = lib.mkForce "${vimLineTheme}";
+        setupOpts.options.theme = lib.mkForce "${vimLineTheme}";
       };
       autopairs.nvim-autopairs.enable = true;
       autocomplete.nvim-cmp.enable = true;
@@ -389,7 +366,6 @@ in {
       tabline.nvimBufferline.enable = true;
       treesitter = {
         enable = true;
-        context.enable = false;
         fold = true;
       };
       binds = {
@@ -399,10 +375,8 @@ in {
       git = {
         enable = true;
         gitsigns.enable = true;
-        gitsigns.codeActions.enable = false;
       };
       projects.project-nvim.enable = true;
-      dashboard.dashboard-nvim.enable = false;
       filetree.neo-tree.enable = true;
       filetree.neo-tree.setupOpts.auto_clean_after_session_restore = true;
       notify = {
@@ -411,30 +385,21 @@ in {
       };
       utility = {
         preview.markdownPreview.enable = true;
-        ccc.enable = false;
-        vim-wakatime.enable = false;
         icon-picker.enable = true;
         surround = {
           enable = true;
           useVendoredKeybindings = false;
         };
         diffview-nvim.enable = true;
-        motion = {
-          hop.enable = false;
-          leap = {
-            enable = true;
-            mappings = {
-              leapBackwardTill = "zk";
-              leapBackwardTo = "zK";
-              leapForwardTill = "zj";
-              leapForwardTo = "zJ";
-              leapFromWindow = "zw";
-            };
+        motion.leap = {
+          enable = true;
+          mappings = {
+            leapBackwardTill = "zk";
+            leapBackwardTo = "zK";
+            leapForwardTill = "zj";
+            leapForwardTo = "zJ";
+            leapFromWindow = "zw";
           };
-          precognition.enable = false;
-        };
-        images = {
-          image-nvim.enable = false;
         };
       };
       terminal = {
@@ -454,9 +419,6 @@ in {
         fastaction.enable = true;
       };
 
-      session = {
-        nvim-session-manager.enable = false;
-      };
       comments = {
         comment-nvim.enable = true;
       };
@@ -474,27 +436,5 @@ in {
         vim.o.foldtext = "v:lua.custom_foldtext()"
       '';
     };
-  };
-
-  # Source custom Lua explicitly
-  home.file.".config/nvim/init.lua" = {
-    text = ''
-      vim.notify("Main init.lua loaded", vim.log.levels.INFO)
-      pcall(require, "custom.init")
-    '';
-  };
-
-  home.file.".config/nvim/lua/custom/init.lua" = {
-    text = ''
-      -- Debug notification
-      vim.notify("Custom Lua loaded", vim.log.levels.INFO)
-      -- Diagnostics configuration (fallback)
-      vim.diagnostic.config({
-        signs = true,
-        underline = true,
-        update_in_insert = false,
-        severity_sort = true
-      })
-    '';
   };
 }
