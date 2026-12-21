@@ -20,7 +20,6 @@ in {
     exec(mod .. " + Return", "${terminalCmd}")
     exec(mod .. " + SHIFT + B", "web-search")
     exec(mod .. " + B", "${browser}")
-    exec(mod .. " + Y", "${terminalCmd} -e yazi")
     exec(mod .. " + S", "screenshootin")
     exec(mod .. " + C", "hyprpicker -a")
     exec(mod .. " + T", "pypr toggle term")
