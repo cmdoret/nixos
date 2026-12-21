@@ -27,7 +27,6 @@ _: {
     ./starship.nix
     ./stylix
     ./swappy.nix
-    ./wezterm.nix
     ./xdg.nix
     ./zathura.nix
     ./zoxide.nix
