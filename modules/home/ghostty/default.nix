@@ -1,9 +1,5 @@
-{pkgs, ...}: {
-  programs.ghostty = {
-    enable = true;
-    package = pkgs.ghostty;
-  };
-  home.file."./.config/ghostty/config".text = ''
+{pkgs, ...}: let
+  extraConfig = ''
 
     adjust-cell-height = 10%
     window-decoration = none
@@ -72,4 +68,11 @@
     quick-terminal-position = center
     shell-integration-features = cursor,sudo
   '';
+in {
+  programs.ghostty = {
+    enable = true;
+    package = pkgs.ghostty;
+    # stylix also generates ghostty/config; included files load last and override it
+    settings.config-file = "${pkgs.writeText "ghostty-extra-config" extraConfig}";
+  };
 }
