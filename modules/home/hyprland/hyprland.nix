@@ -34,7 +34,7 @@ in {
   wayland.windowManager.hyprland = {
     enable = true;
     package = pkgs.hyprland;
-    configType = "lua"; # Hyprland >= 0.57 only reads hyprland.lua
+    configType = "lua";
     systemd = {
       enable = true;
       enableXdgAutostart = true;
