@@ -29,7 +29,7 @@ in {
     exec(mod .. " + SHIFT + R", "hypr-reload")
     hl.bind(mod .. " + Q", hl.dsp.window.close())
     hl.bind(mod .. " + P", hl.dsp.window.pseudo())
-    hl.bind(mod .. " + SHIFT + I", hl.dsp.layout("togglesplit"))
+    hl.bind(mod .. " + I", hl.dsp.layout("togglesplit"))
     hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen())
     hl.bind(mod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 
