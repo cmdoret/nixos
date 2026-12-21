@@ -5,6 +5,6 @@ pkgs.writeShellScriptBin "hypr-reload" ''
     hyprctl reload
   else
     hyprctl reload
-    hyprctl keyword monitor "eDP-1, disable"
+    hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
   fi
 ''

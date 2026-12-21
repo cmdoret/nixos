@@ -1,25 +1,22 @@
 {...}: {
-  wayland.windowManager.hyprland.settings = {
-    # name "Dynamic"
-    # credit https://github.com/mylinuxforwork/dotfiles
-    animations = {
-      enabled = true;
-      bezier = [
-        "wind, 0.05, 0.9, 0.1, 1.05"
-        "winIn, 0.1, 1.1, 0.1, 1.1"
-        "winOut, 0.3, -0.3, 0, 1"
-        "liner, 1, 1, 1, 1"
-      ];
-      animation = [
-        "windows, 1, 6, wind, slide"
-        "windowsIn, 1, 6, winIn, slide"
-        "windowsOut, 1, 5, winOut, slide"
-        "windowsMove, 1, 5, wind, slide"
-        "border, 1, 1, liner"
-        "borderangle, 1, 30, liner, loop"
-        "fade, 1, 10, default"
-        "workspaces, 1, 5, wind"
-      ];
-    };
-  };
+  # name "Dynamic"
+  # credit https://github.com/mylinuxforwork/dotfiles
+  wayland.windowManager.hyprland.extraConfig = ''
+    hl.config({ animations = { enabled = true } })
+
+    local function bezier(name, x1, y1, x2, y2) hl.curve(name, { type = "bezier", points = { { x1, y1 }, { x2, y2 } } }) end
+    bezier("wind", 0.05, 0.9, 0.1, 1.05)
+    bezier("winIn", 0.1, 1.1, 0.1, 1.1)
+    bezier("winOut", 0.3, -0.3, 0, 1)
+    bezier("liner", 1, 1, 1, 1)
+
+    hl.animation({ leaf = "windows", enabled = true, speed = 6, bezier = "wind", style = "slide" })
+    hl.animation({ leaf = "windowsIn", enabled = true, speed = 6, bezier = "winIn", style = "slide" })
+    hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "winOut", style = "slide" })
+    hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "wind", style = "slide" })
+    hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "liner" })
+    hl.animation({ leaf = "borderangle", enabled = true, speed = 30, bezier = "liner", style = "loop" })
+    hl.animation({ leaf = "fade", enabled = true, speed = 10, bezier = "default" })
+    hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "wind" })
+  '';
 }

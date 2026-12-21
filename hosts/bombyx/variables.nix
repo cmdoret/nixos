@@ -4,9 +4,16 @@
   gitEmail = "cyril.mattheydoret@gmail.com";
 
   # Hyprland Settings
-  # ex: extraMonitorSettings = "monitor = Virtual-1,1920x1080@60,auto,1";
-  # ex: extraMonitorSettings = "monitor = HDMI-A-1,1920x1080@60,auto,1";
-  extraMonitorSettings = "monitor = eDP-1,2560x1440@60,auto,1.333";
+  # list of hl.monitor rules, ex:
+  # extraMonitorSettings = [{output = "HDMI-A-1"; mode = "1920x1080@60"; position = "auto"; scale = "1";}];
+  extraMonitorSettings = [
+    {
+      output = "eDP-1";
+      mode = "2560x1440@60";
+      position = "auto";
+      scale = "1.333";
+    }
+  ];
 
   # Program Options
   browser = "firefox"; # Set Default Browser (google-chrome-stable for google-chrome)
