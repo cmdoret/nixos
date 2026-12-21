@@ -25,10 +25,11 @@
       '';
     };
 
+    # greetd substacks `login` for auth (useDefaultRules = false), so patch login.
     # insert rule "check-lid" just before fprintd (which has order 11400)
     # that skips (success=1) the next module on success.
     # tl;dr: skip fingerprint when lid is closed
-    security.pam.services.greetd.rules.auth = {
+    security.pam.services.login.rules.auth = {
       check-lid = {
         order = 11399;
         control = "[success=1 default=ignore]";
