@@ -381,7 +381,7 @@ in {
 
       statusline.lualine = {
         enable = true;
-        theme = lib.mkForce "${vimLineTheme}";
+        setupOpts.options.theme = lib.mkForce "${vimLineTheme}";
       };
       autopairs.nvim-autopairs.enable = true;
       autocomplete.nvim-cmp.enable = true;
