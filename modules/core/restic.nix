@@ -10,6 +10,7 @@
     daily = {
       exclude = [
         "/home/*/.cache"
+        "/home/*/.gvfs"
         "/home/*/.steam"
         "/home/*/Nextcloud"
         "/home/*/.local/share/containers"
