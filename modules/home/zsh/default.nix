@@ -1,6 +1,7 @@
 {
   host,
   config,
+  pkgs,
   ...
 }: {
   imports = [
@@ -9,9 +10,25 @@
 
   programs.zsh = {
     enable = true;
-    autosuggestion.enable = true;
+    autosuggestion = {
+      enable = true;
+      strategy = ["history" "completion"];
+    };
+    historySubstringSearch = {
+      enable = true;
+      # oh-my-zsh enables application mode, where arrows send ^[O instead of ^[[
+      searchUpKey = ["^[[A" "^[OA"];
+      searchDownKey = ["^[[B" "^[OB"];
+    };
     dotDir = "${config.xdg.configHome}/zsh";
     syntaxHighlighting.enable = true;
+
+    plugins = [
+      {
+        name = "fzf-tab";
+        src = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
+      }
+    ];
 
     oh-my-zsh = {
       enable = true;
@@ -47,5 +64,13 @@
       tree = "eza --icons --tree --group-directories-first";
       v = "nvim";
     };
+  };
+
+  programs.carapace = {
+    enable = true;
+    enableBashIntegration = false;
+    enableFishIntegration = false;
+    # Reuse completions from other shells when carapace has nothing
+    environment.CARAPACE_BRIDGES = "fish,zsh,bash";
   };
 }
