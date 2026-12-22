@@ -9,7 +9,7 @@
       enable = true;
       delve.enable = true;
       lsp.enable = true;
-      version = "1.26.2";
+      version = "1.27.5";
     };
   }
 ]
