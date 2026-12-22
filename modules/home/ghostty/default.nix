@@ -6,8 +6,6 @@
     window-theme = dark
     window-height = 32
     window-width = 110
-    background-opacity = 0.95
-    background-blur = true
     cursor-style = bar
     mouse-hide-while-typing = true
 
