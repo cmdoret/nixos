@@ -4,7 +4,6 @@
     enable = true;
     package = pkgs.starship;
     enableZshIntegration = true;
-    enableFishIntegration = true;
     enableBashIntegration = true;
     enableNushellIntegration = true;
 
@@ -104,7 +103,6 @@
         style = "bold bg:green fg:black";
         format = "[$indicator ]($style)";
         bash_indicator = "";
-        fish_indicator = "";
         zsh_indicator = "";
         nu_indicator = "󰟆";
       };

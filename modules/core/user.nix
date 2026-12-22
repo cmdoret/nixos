@@ -22,16 +22,9 @@ in {
       };
     };
   };
-  programs.fish.enable = true;
-  # Keep bash for emergency backup, but use fish as default.
-  programs.bash = {
-    interactiveShellInit = ''
-      if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
-      then
-        shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
-        exec ${pkgs.fish}/bin/fish $LOGIN_OPTION
-      fi
-    '';
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false; # oh-my-zsh already runs compinit
   };
 
   users.mutableUsers = true;
@@ -54,7 +47,7 @@ in {
       "scanner"
       "wheel"
     ];
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     uid = 1000;
     ignoreShellProgramCheck = true;
   };

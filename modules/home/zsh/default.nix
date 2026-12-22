@@ -72,8 +72,7 @@
   programs.carapace = {
     enable = true;
     enableBashIntegration = false;
-    enableFishIntegration = false;
     # Reuse completions from other shells when carapace has nothing
-    environment.CARAPACE_BRIDGES = "fish,zsh,bash";
+    environment.CARAPACE_BRIDGES = "zsh,bash";
   };
 }

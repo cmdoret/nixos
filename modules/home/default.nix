@@ -6,7 +6,6 @@ _: {
     ./cava.nix
     ./fastfetch
     ./firefox.nix
-    ./fish.nix
     ./fzf.nix
     ./ghostty
     ./git.nix
