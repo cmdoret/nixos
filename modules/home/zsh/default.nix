@@ -36,6 +36,9 @@
     };
 
     initContent = ''
+      # Don't pre-fill fzf with the path prefix: carapace lists bare file names,
+      zstyle ':fzf-tab:*' query-string prefix first
+
       if [ -f $HOME/.config/zsh/.zshrc-personal ]; then
         source $HOME/.config/zsh/.zshrc-personal
       fi
