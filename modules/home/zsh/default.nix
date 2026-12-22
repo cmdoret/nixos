@@ -10,10 +10,7 @@
 
   programs.zsh = {
     enable = true;
-    autosuggestion = {
-      enable = true;
-      strategy = ["history" "completion"];
-    };
+    autosuggestion.enable = true;
     historySubstringSearch = {
       enable = true;
       # oh-my-zsh enables application mode, where arrows send ^[O instead of ^[[
