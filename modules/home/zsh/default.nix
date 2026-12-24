@@ -71,5 +71,7 @@
     enableBashIntegration = false;
     # Reuse completions from other shells when carapace has nothing
     environment.CARAPACE_BRIDGES = "zsh,bash";
+    # carapace can't complete arguments of module recipes (mod::recipe)
+    environment.CARAPACE_EXCLUDES = "just";
   };
 }
